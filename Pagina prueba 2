@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos Premium - Sonido y Decoración</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0118;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(138, 43, 226, 0.3);
+            border-bottom: 2px solid rgba(138, 43, 226, 0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #c471ed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c471ed;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(196, 113, 237, 0.8);
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #c471ed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            text-shadow: 0 0 40px rgba(138, 43, 226, 0.4);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #b8b8d1;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transition: left 0.3s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        .services {
+            background: linear-gradient(180deg, #0a0118 0%, #1a0b2e 100%);
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #c471ed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(138, 43, 226, 0.2);
+            transition: all 0.3s;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 48px rgba(138, 43, 226, 0.4);
+            border-color: #667eea;
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(196, 113, 237, 0.6));
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #c471ed;
+        }
+
+        .service-card p {
+            color: #b8b8d1;
+            line-height: 1.8;
+        }
+
+        .gallery {
+            padding: 80px 20px;
+            background: #0a0118;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+            background: #1a0b2e;
+            box-shadow: 0 8px 32px rgba(138, 43, 226, 0.3);
+            transition: all 0.3s;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+
+        .media-item:hover {
+            transform: scale(1.05) rotate(1deg);
+            box-shadow: 0 12px 48px rgba(138, 43, 226, 0.5);
+        }
+
+        .media-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #b8b8d1;
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 100%);
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .about {
+            background: linear-gradient(180deg, #1a0b2e 0%, #0a0118 100%);
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 18px;
+            color: #b8b8d1;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .contact {
+            padding: 80px 20px;
+            text-align: center;
+            background: #0a0118;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            font-size: 18px;
+            color: #b8b8d1;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a0b2e 0%, #0a0118 100%);
+            color: #b8b8d1;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 2px solid rgba(138, 43, 226, 0.3);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 40px rgba(37, 211, 102, 0.7);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-placeholder">EP</div>
+                <span>Eventos Premium</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>Hacemos Realidad tus Eventos</h1>
+        <p>Especialistas en sonido profesional y decoración para todo tipo de eventos. Calidad, experiencia y pasión en cada detalle.</p>
+        <a href="https://wa.me/573001234567?text=Hola,%20me%20interesa%20cotizar%20un%20evento" class="cta-button" target="_blank">
+            <span>📱</span> Cotizar por WhatsApp
+        </a>
+    </section>
+
+    <section id="servicios" class="services">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎵</div>
+                    <h3>Sonido Profesional</h3>
+                    <p>Equipos de alta gama para eventos corporativos, bodas, fiestas y conciertos. Sistema de sonido con la más alta calidad y claridad.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Decoración Elegante</h3>
+                    <p>Diseños personalizados que transforman cualquier espacio. Desde decoración minimalista hasta temáticas elaboradas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💡</div>
+                    <h3>Iluminación LED</h3>
+                    <p>Ambientación con luces LED, efectos especiales y proyecciones para crear la atmósfera perfecta en tu evento.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎤</div>
+                    <h3>DJ Profesional</h3>
+                    <p>DJs experimentados con amplio repertorio musical para mantener a todos bailando toda la noche.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📸</div>
+                    <h3>Fotografía y Video</h3>
+                    <p>Capturamos cada momento especial de tu evento con equipos profesionales y edición de alta calidad.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎪</div>
+                    <h3>Mobiliario</h3>
+                    <p>Alquiler de sillas, mesas, carpas y todo el mobiliario necesario para tu evento especial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Galería de Eventos</h2>
+            <h3 style="text-align: center; margin-bottom: 30px; color: #b8b8d1;">Fotos</h3>
+            <div class="media-grid">
+                <div class="media-item">
+                    <div class="media-placeholder">📷 Boda Elegante</div>
+                </div>
+                <div class="media-item">
+                    <div class="media-placeholder">📷 Evento Corporativo</div>
+                </div>
+                <div class="media-item">
+                    <div class="media-placeholder">📷 Fiesta XV Años</div>
+                </div>
+                <div class="media-item">
+                    <div class="media-placeholder">📷 Decoración Salón</div>
+                </div>
+                <div class="media-item">
+                    <div class="media-placeholder">📷 Montaje Sonido</div>
+                </div>
+                <div class="media-item">
+                    <div class="media-placeholder">📷 Iluminación LED</div>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; margin: 50px 0 30px; color: #b8b8d1;">Videos</h3>
+            <div class="media-grid">
+                <div class="media-item">
+                    <div class="media-placeholder video-placeholder">▶️ Video Boda</div>
+                </div>
+                <div class="media-item">
+                    <div class="media-placeholder video-placeholder">▶️ Video Corporativo</div>
+                </div>
+                <div class="media-item">
+                    <div class="media-placeholder video-placeholder">▶️ Montaje Evento</div>
+                </div>
+                <div class="media-item">
+                    <div class="media-placeholder video-placeholder">▶️ Testimonios</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="about-content">
+                <p>Con más de 10 años de experiencia en el sector de eventos, nos hemos consolidado como líderes en servicios de sonido profesional y decoración de alta calidad.</p>
+                <p>Nuestro equipo de profesionales altamente capacitados trabaja con pasión para hacer de cada evento una experiencia única e inolvidable.</p>
+                <p>Contamos con equipos de última generación y un inventario amplio de decoración para adaptarnos a cualquier estilo y presupuesto.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <p style="font-size: 20px; color: #b8b8d1; margin-bottom: 30px;">¿Listo para hacer tu evento inolvidable?</p>
+            <a href="https://wa.me/573001234567?text=Hola,%20me%20interesa%20cotizar%20un%20evento" class="cta-button" target="_blank">
+                <span>📱</span> Escríbenos por WhatsApp
+            </a>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📞</span> +57 300 123 4567
+                </div>
+                <div class="contact-item">
+                    <span>📧</span> info@eventospremium.com
+                </div>
+                <div class="contact-item">
+                    <span>📍</span> Soacha, Cundinamarca
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Eventos Premium. Todos los derechos reservados.</p>
+        <p>Sonido y Decoración Profesional</p>
+    </footer>
+
+    <a href="https://wa.me/573001234567?text=Hola,%20me%20interesa%20cotizar%20un%20evento" class="whatsapp-float" target="_blank">
+        📱
+    </a>
+</body>
+</html>
